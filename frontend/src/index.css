@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-dark-900 text-gray-200;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-500;
+}
+
+.ghost-text {
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.5), 0 0 20px rgba(220, 38, 38, 0.3);
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-lg hover:shadow-red-900/20 hover:-translate-y-1;
+}
+
+.btn-primary {
+  @apply bg-accent-red hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors duration-300;
+}
+
+.btn-secondary {
+  @apply bg-dark-600 hover:bg-dark-500 text-white px-4 py-2 rounded-lg transition-colors duration-300;
+}
+
+.input-field {
+  @apply bg-dark-700 border border-dark-500 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-accent-red transition-colors duration-300;
+}
