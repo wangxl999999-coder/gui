@@ -34,6 +34,10 @@ router.post('/', authenticateToken, (req, res) => {
       if (err) {
         return res.status(500).json({ error: err.message });
       }
+      
+      db.run('UPDATE users SET points = points + 3 WHERE id = ?', [userId]);
+      db.run('INSERT INTO point_transactions (user_id, points, reason) VALUES (?, ?, ?)', [userId, 3, '发表评论']);
+      
       res.json({
         id: this.lastID,
         story_id: storyId,
@@ -41,7 +45,8 @@ router.post('/', authenticateToken, (req, res) => {
         username,
         content,
         likes: 0,
-        created_at: new Date().toISOString()
+        created_at: new Date().toISOString(),
+        message: '评论成功，获得3积分'
       });
     }
   );

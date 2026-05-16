@@ -64,4 +64,46 @@ export const ancientAPI = {
   getStory: (id) => api.get(`/ancient/${id}`),
 };
 
+export const forumAPI = {
+  getSections: () => api.get('/forum/sections'),
+  getPosts: (sectionId, params) => api.get(`/forum/sections/${sectionId}/posts`, { params }),
+  createPost: (sectionId, data) => api.post(`/forum/sections/${sectionId}/posts`, data),
+  getPost: (postId) => api.get(`/forum/posts/${postId}`),
+  getReplies: (postId, params) => api.get(`/forum/posts/${postId}/replies`, { params }),
+  createReply: (postId, data) => api.post(`/forum/posts/${postId}/replies`, data),
+  likePost: (postId) => api.post(`/forum/posts/${postId}/like`),
+};
+
+export const pointsAPI = {
+  getLevels: () => api.get('/points/levels'),
+  getMyPoints: () => api.get('/points/me'),
+  getTransactions: (params) => api.get('/points/transactions', { params }),
+  getRanking: () => api.get('/points/ranking'),
+};
+
+export const locationAPI = {
+  getLocations: (params) => api.get('/locations', { params }),
+  getLocation: (id) => api.get(`/locations/${id}`),
+  createLocation: (data) => api.post('/locations', data),
+  likeLocation: (id) => api.post(`/locations/${id}/like`),
+  getEventTypes: () => api.get('/locations/types/list'),
+};
+
+export const gameAPI = {
+  getQuestions: () => api.get('/game/questions'),
+  getLevels: () => api.get('/game/levels'),
+  submitTest: (data) => api.post('/game/submit', data),
+  getRecords: () => api.get('/game/records'),
+  getRanking: () => api.get('/game/ranking'),
+};
+
+export const settingsAPI = {
+  getSounds: () => api.get('/settings/sounds'),
+  getDarkMode: () => api.get('/settings/dark-mode'),
+  setDarkMode: (enabled) => api.post('/settings/dark-mode', { enabled }),
+  getSoundSettings: () => api.get('/settings/sound-settings'),
+  setSoundSettings: (data) => api.post('/settings/sound-settings', data),
+  getRecommendations: (params) => api.get('/settings/recommendations', { params }),
+};
+
 export default api;

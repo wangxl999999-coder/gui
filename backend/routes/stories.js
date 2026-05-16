@@ -76,6 +76,7 @@ router.get('/hot', (req, res) => {
 
 router.get('/:id', (req, res) => {
   const { id } = req.params;
+  const token = req.headers.authorization?.split(' ')[1];
 
   db.get('SELECT * FROM stories WHERE id = ? AND status = "published"', [id], (err, story) => {
     if (err) {
@@ -86,6 +87,22 @@ router.get('/:id', (req, res) => {
     }
 
     db.run('UPDATE stories SET views = views + 1 WHERE id = ?', [id]);
+
+    if (token) {
+      try {
+        const jwt = require('jsonwebtoken');
+        const user = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+        const userId = user.id;
+        
+        db.get('SELECT id FROM bookmarks WHERE user_id = ? AND story_id = ?', [userId, id], (err, bookmark) => {
+          if (!bookmark) {
+            db.run('UPDATE users SET points = points + 2 WHERE id = ?', [userId]);
+            db.run('INSERT INTO point_transactions (user_id, points, reason) VALUES (?, ?, ?)', [userId, 2, '阅读故事']);
+          }
+        });
+      } catch (e) {
+      }
+    }
 
     res.json(story);
   });

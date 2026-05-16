@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/useAuthStore';
 
-const Navbar = () => {
+const Navbar = ({ darkMode, onToggleDarkMode }) => {
   const { user, isAuthenticated, logout } = useAuthStore();
   const navigate = useNavigate();
 
@@ -21,6 +21,9 @@ const Navbar = () => {
 
           <div className="hidden md:flex items-center space-x-6">
             <Link to="/" className="text-gray-300 hover:text-white transition-colors">首页</Link>
+            <Link to="/forum" className="text-gray-300 hover:text-white transition-colors">幽冥论坛</Link>
+            <Link to="/map" className="text-gray-300 hover:text-white transition-colors">灵异地图</Link>
+            <Link to="/courage-test" className="text-gray-300 hover:text-white transition-colors">胆量测试</Link>
             <Link to="/ancient" className="text-gray-300 hover:text-white transition-colors">古籍传说</Link>
             {isAuthenticated && (
               <Link to="/submit" className="text-gray-300 hover:text-white transition-colors">我要投稿</Link>
@@ -31,6 +34,13 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center space-x-4">
+            <button
+              onClick={onToggleDarkMode}
+              className="text-gray-400 hover:text-yellow-400 transition-colors text-xl"
+              title={darkMode ? '切换日间模式' : '切换夜间模式'}
+            >
+              {darkMode ? '🌙' : '☀️'}
+            </button>
             {isAuthenticated ? (
               <div className="flex items-center space-x-4">
                 <Link to="/user" className="text-gray-300 hover:text-white transition-colors">

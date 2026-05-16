@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { storyAPI } from '../services/api';
 import StoryCard from '../components/StoryCard';
 import FilterSidebar from '../components/FilterSidebar';
+import RecommendedStories from '../components/RecommendedStories';
 
 const Home = () => {
   const [stories, setStories] = useState([]);
@@ -48,7 +49,10 @@ const Home = () => {
 
   return (
     <div className="flex gap-8">
-      <FilterSidebar filters={filters} setFilters={setFilters} />
+      <div className="w-64 flex-shrink-0 space-y-6">
+        <FilterSidebar filters={filters} setFilters={setFilters} />
+        <RecommendedStories />
+      </div>
 
       <div className="flex-1">
         <div className="mb-8">

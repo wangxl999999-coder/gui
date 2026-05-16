@@ -18,6 +18,11 @@ const userRoutes = require('./routes/users');
 const adminRoutes = require('./routes/admin');
 const commentRoutes = require('./routes/comments');
 const ancientRoutes = require('./routes/ancient');
+const forumRoutes = require('./routes/forum');
+const pointsRoutes = require('./routes/points');
+const locationsRoutes = require('./routes/locations');
+const gameRoutes = require('./routes/game');
+const settingsRoutes = require('./routes/settings');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/stories', storyRoutes);
@@ -25,6 +30,11 @@ app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/comments', commentRoutes);
 app.use('/api/ancient', ancientRoutes);
+app.use('/api/forum', forumRoutes);
+app.use('/api/points', pointsRoutes);
+app.use('/api/locations', locationsRoutes);
+app.use('/api/game', gameRoutes);
+app.use('/api/settings', settingsRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Ghost Story API is running' });
