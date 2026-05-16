@@ -46,6 +46,7 @@ export const adminAPI = {
   updateUserRole: (id, role) => api.put(`/admin/users/${id}/role`, { role }),
   getSubmissions: (status) => api.get('/admin/submissions', { params: { status } }),
   reviewSubmission: (id, data) => api.put(`/admin/submissions/${id}/review`, data),
+  getStories: (params) => api.get('/admin/stories', { params }),
   createStory: (data) => api.post('/admin/stories', data),
   updateStory: (id, data) => api.put(`/admin/stories/${id}`, data),
   deleteStory: (id) => api.delete(`/admin/stories/${id}`),

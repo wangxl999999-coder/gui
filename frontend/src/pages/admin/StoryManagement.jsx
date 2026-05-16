@@ -28,7 +28,8 @@ const StoryManagement = () => {
 
   const loadStories = async () => {
     try {
-      const res = await adminAPI.getUsers();
+      const res = await adminAPI.getStories();
+      setStories(res.data.stories || []);
     } catch (err) {
       console.error('Failed to load stories:', err);
     } finally {
@@ -47,6 +48,7 @@ const StoryManagement = () => {
       setShowModal(false);
       setEditingStory(null);
       resetForm();
+      loadStories();
     } catch (err) {
       console.error('Failed to save story:', err);
     }
@@ -66,10 +68,27 @@ const StoryManagement = () => {
     });
   };
 
+  const handleEdit = (story) => {
+    setEditingStory(story);
+    setFormData({
+      title: story.title,
+      content: story.content,
+      type: story.type,
+      scene: story.scene,
+      length: story.length,
+      authorName: story.author_name || '',
+      audioUrl: story.audio_url || '',
+      coverImage: story.cover_image || '',
+      status: story.status || 'published',
+    });
+    setShowModal(true);
+  };
+
   const handleDelete = async (storyId) => {
     if (!window.confirm('确定删除该故事吗？')) return;
     try {
       await adminAPI.deleteStory(storyId);
+      loadStories();
     } catch (err) {
       console.error('Failed to delete story:', err);
     }
@@ -94,8 +113,64 @@ const StoryManagement = () => {
       {loading ? (
         <div className="text-center py-8 text-gray-400">加载中...</div>
       ) : (
-        <div className="bg-dark-800 rounded-xl p-6 border border-dark-600">
-          <p className="text-center text-gray-400">故事列表加载中...</p>
+        <div className="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
+          {stories.length === 0 ? (
+            <div className="text-center py-12 text-gray-400">暂无故事，点击上方按钮添加</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-dark-700">
+                  <tr>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">标题</th>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">类型</th>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">场景</th>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">篇幅</th>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">阅读量</th>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">状态</th>
+                    <th className="text-left py-3 px-4 text-gray-300 text-sm font-medium">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stories.map((story) => (
+                    <tr key={story.id} className="border-b border-dark-700 hover:bg-dark-700/50">
+                      <td className="py-3 px-4 text-white">{story.title}</td>
+                      <td className="py-3 px-4">
+                        <span className="px-2 py-1 bg-accent-red/20 text-accent-red text-xs rounded">
+                          {story.type}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-gray-300 text-sm">{story.scene}</td>
+                      <td className="py-3 px-4 text-gray-300 text-sm">{story.length}</td>
+                      <td className="py-3 px-4 text-gray-300 text-sm">{story.views || 0}</td>
+                      <td className="py-3 px-4">
+                        <span className={`px-2 py-1 text-xs rounded ${
+                          story.status === 'published' 
+                            ? 'bg-green-500/20 text-green-400' 
+                            : 'bg-yellow-500/20 text-yellow-400'
+                        }`}>
+                          {story.status === 'published' ? '已发布' : '待审核'}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4">
+                        <button
+                          onClick={() => handleEdit(story)}
+                          className="text-blue-400 hover:text-blue-300 text-sm mr-3"
+                        >
+                          编辑
+                        </button>
+                        <button
+                          onClick={() => handleDelete(story.id)}
+                          className="text-red-400 hover:text-red-300 text-sm"
+                        >
+                          删除
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
 

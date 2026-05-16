@@ -93,13 +93,41 @@ router.put('/submissions/:id/review', authenticateToken, requireAdmin, (req, res
   });
 });
 
+router.get('/stories', authenticateToken, requireAdmin, (req, res) => {
+  const { page = 1, limit = 100 } = req.query;
+  const offset = (page - 1) * limit;
+
+  db.all(
+    'SELECT * FROM stories ORDER BY created_at DESC LIMIT ? OFFSET ?',
+    [parseInt(limit), parseInt(offset)],
+    (err, stories) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      
+      db.get('SELECT COUNT(*) as total FROM stories', (err, result) => {
+        if (err) {
+          return res.status(500).json({ error: err.message });
+        }
+        
+        res.json({
+          stories,
+          total: result.total,
+          page: parseInt(page),
+          pages: Math.ceil(result.total / limit)
+        });
+      });
+    }
+  );
+});
+
 router.post('/stories', authenticateToken, requireAdmin, (req, res) => {
-  const { title, content, type, scene, length, authorName, audioUrl, coverImage } = req.body;
+  const { title, content, type, scene, length, authorName, audioUrl, coverImage, status } = req.body;
 
   db.run(
     `INSERT INTO stories (title, content, type, scene, length, author_name, audio_url, cover_image, status) 
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, "published")`,
-    [title, content, type, scene, length, authorName, audioUrl, coverImage],
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [title, content, type, scene, length, authorName, audioUrl, coverImage, status || 'published'],
     function(err) {
       if (err) {
         return res.status(500).json({ error: err.message });
