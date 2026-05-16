@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../database');
-const authMiddleware = require('../middleware/auth');
+const { authenticateToken: authMiddleware } = require('../middleware/auth');
 
 const SOUND_TYPES = [
   { id: 'rain', name: '雨声', icon: '🌧️', url: 'https://assets.mixkit.co/sfx/preview/mixkit-light-rain-ambience-17.mp3' },

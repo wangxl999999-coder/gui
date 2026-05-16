@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../database');
-const authMiddleware = require('../middleware/auth');
+const { authenticateToken: authMiddleware } = require('../middleware/auth');
 
 const COURAGE_LEVELS = [
   { id: 'apprentice', name: '胆小鬼', threshold: 0, icon: '🐣' },
